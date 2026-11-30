@@ -12,6 +12,8 @@ repository's latest release.
    address. LUNA checks the release, then opens a submission issue here, already filled in.
    You can also [open one yourself](../../issues/new?template=submit-add-on.yml).
 3. Enter a contact e-mail (the issue is public, so the address is too) and create the issue.
+   To submit a release other than the latest, enter its tag as **Release tag**; leave it blank
+   for the latest release.
    LUNA fills the e-mail in when your `.lunaaddon`'s `manifest.json` gives one as `"contact"`,
    at its top level or on an Add On. You need a GitHub account. A check runs on the release and comments on
    the issue. If something is wrong, fix it and edit the issue to check it again.
@@ -24,7 +26,7 @@ submit again for each new release.
 
 ### What is checked
 
-The contact e-mail is an e-mail address. The repository is public and not already listed, and its latest release has at least one
+The contact e-mail is an e-mail address. The repository is public and not already listed, and its latest release (or the release whose tag the issue gives, which must not be a draft or pre-release) has at least one
 `.lunaaddon`. Each `.lunaaddon` is a zip whose shallowest `manifest.json` (outside `__MACOSX`)
 declares at least one Add On with `name`, `id`, exactly one of `html` and `url`, and `width` and
 `height` when it opens in a window (the default `target`). The `html` and `icon` files it names
@@ -34,7 +36,7 @@ release is run.
 Run the same check locally:
 
 ```bash
-python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
+python3 scripts/check_add_on.py https://github.com/<owner>/<repo> [--tag <tag>]
 ```
 
 ## For maintainers
