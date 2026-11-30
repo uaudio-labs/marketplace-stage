@@ -26,7 +26,9 @@ checks the latest release (not a draft or pre-release); a tag checks that releas
 which must not be a draft or pre-release either. The e-mail is required then, and goes in the entry as "contact". An issue the UA Universe
 Marketplace App opened for a builder (universe.uaudio.com's Publish) needs no
 e-mail and puts none in the public entry: Universe already knows who they are. With
---registry, a repo already listed there is refused. With --json, the result is
+--registry, a repo already listed there is refused, unless the issue names a release
+tag other than the listed one: the entry then replaces the listed one (keeping its
+contact when the issue gives none). With --json, the result is
 written for the workflow; the exit status is then 0 whether or not the repo
 passed, and 1 only when the check itself could not run.
 
@@ -127,19 +129,22 @@ def repo_from_issue(event_path):
 
 
 def listed_repos(registry):
-    """The lower-case owner.repo of every repo the registry folder lists."""
-    listed = set()
+    """The entry of every repo the registry folder lists, by lower-case owner.repo
+    ({} for an entry that cannot be read)."""
+    listed = {}
     if not registry or not os.path.isdir(registry):
         return listed
     for name in os.listdir(registry):
         if not name.endswith(".json"):
             continue
-        listed.add(name[:-5].lower())
+        listed[name[:-5].lower()] = {}
         try:
             with open(os.path.join(registry, name), encoding="utf-8") as f:
-                named = repo_from_string(json.load(f).get("github", ""))
+                entry = json.load(f)
+            listed[name[:-5].lower()] = entry if isinstance(entry, dict) else {}
+            named = repo_from_string(entry.get("github", ""))
             if named:
-                listed.add(slug(*named))
+                listed[slug(*named)] = entry
         except (OSError, ValueError, AttributeError):
             pass    # build_manifest.py reports a bad entry
     return listed
@@ -323,9 +328,19 @@ def check(text, registry=None, contact=None, contact_required=False, tag=None):
     })
     if is_email(contact):
         result["entry"]["contact"] = contact
-    if result["slug"] in listed_repos(registry):
-        problems.append(f"{info['full_name']} is already in the marketplace. A new release is listed without submitting it again.")
-        return result
+    listed = listed_repos(registry).get(result["slug"])
+    if listed is not None:
+        listed_tag = listed.get("tag")
+        if tag is None:
+            problems.append(f"{info['full_name']} is already in the marketplace. A new release is listed without submitting it again.")
+            return result
+        if tag == listed_tag:
+            problems.append(f"{info['full_name']} is already in the marketplace at {tag}. Enter the tag of another release to update it.")
+            return result
+        # A release other than the listed one: the entry replaces the listed one.
+        result["update"] = listed_tag if isinstance(listed_tag, str) else ""
+        if "contact" not in result["entry"] and is_email(listed.get("contact")):
+            result["entry"]["contact"] = listed["contact"]
     if info.get("archived"):
         problems.append("The repository is archived.")
 
@@ -410,6 +425,8 @@ def markdown(result):
     if is_tag(result.get("requested_tag")) and "`" not in result["requested_tag"]:
         # After the first line, which Universe's submissions.parse_check reads for the version.
         lines[1:1] = ["", f"Tag `{result['requested_tag']}`"]
+        if result.get("update") and "`" not in result["update"]:
+            lines[3:3] = [f"Updates the listed release `{result['update']}`."]
     for file in result["files"]:
         if not file["add_ons"]:
             continue
