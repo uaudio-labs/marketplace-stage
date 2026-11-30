@@ -2,8 +2,7 @@
 # Acts on check_add_on.py's result for a submission issue (submit-add-on.yml):
 #   - failed: comments the problems on the issue;
 #   - passed: (re)creates branch submit/<owner>-<repo> from main with
-#     add_ons/<owner>.<repo>.json (the result's "entry": the checked release's tag and,
-#     when the issue named a tag, "release": {tag, asset, sha256}), in a commit whose
+#     add_ons/<owner>.<repo>.json (with the checked release's tag), in a commit whose
 #     message closes the issue once it reaches main, and comments a link that opens the pull request, filled in,
 #     for a maintainer to create (the uaudio-labs org does not let workflows create
 #     pull requests), or the pull request's own link once one is open.

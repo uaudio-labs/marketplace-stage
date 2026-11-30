@@ -45,10 +45,7 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo> [--tag <tag>]
   `{ "github": "https://github.com/<owner>/<repo>", "tag": "<release tag>" }`, plus
   `"private": true` for a repository only developers signed in to the GitHub CLI can read. A submitted entry also holds
   `"contact": "<e-mail>"`, the address from the submission issue, so maintainers know whom to
-  ask about the Add On; it is left out of `manifest.json`. A submission that named a release tag
-  also holds `"release": { "tag": "<tag>", "asset": "<file>.lunaaddon", "sha256": "<hex>" }`: the
-  release's one `.lunaaddon` and its GitHub digest. It is optional for now, and copied into
-  `manifest.json`. `"tag"` is required: it is the tag
+  ask about the Add On; it is left out of `manifest.json`. `"tag"` is required: it is the tag
   of the release `scripts/check_add_on.py` checked, and it is copied into `manifest.json`. One
   file per entry means submission pull requests never conflict.
 - `manifest.json` is generated: the **Build manifest** workflow rebuilds it from `add_ons/` on
