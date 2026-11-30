@@ -1,10 +1,5 @@
 {
     "github": "https://github.com/shawngrona/luna-newb",
-    "tag": "v1.1.0",
-    "release": {
-        "tag": "v1.1.0",
-        "asset": "Newb.lunaaddon",
-        "sha256": "597421886dbd49564510ec17d156191c284a829400ff7e4b5f08bd626e4cc4bd"
-    },
+    "tag": "v1.0.0",
     "contact": "7434518+shawngrona@users.noreply.github.com"
 }
