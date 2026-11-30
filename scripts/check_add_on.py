@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks that a GitHub repo can be listed in the LUNA Add On Marketplace.
 
-The repo must be public, and its latest release must have at least one .lunaaddon
-attached. Each .lunaaddon must be a zip holding a manifest.json that LUNA reads as
+The repo must be public, and its latest release (or the release with the tag asked
+for) must have at least one .lunaaddon attached. Each .lunaaddon must be a zip holding a manifest.json that LUNA reads as
 at least one Add On, with the files the manifest names ("html", "icon") inside it.
 The rules follow LUNA's (Rack_AddOn::FromVar() and Rack_AddOnMarketplace in
 hbsystem): the manifest is the shallowest manifest.json outside __MACOSX, and each
@@ -13,13 +13,14 @@ Nothing in the release is run: each .lunaaddon is downloaded and its zip directo
 and manifest are read. The entry records the checked release's tag as "tag".
 
 Usage:
-    check_add_on.py https://github.com/<owner>/<repo> [--contact <e-mail>]
+    check_add_on.py https://github.com/<owner>/<repo> [--tag <tag>] [--contact <e-mail>]
     check_add_on.py --event "$GITHUB_EVENT_PATH" --registry add_ons --json result.json
 
-With --event, the repo and the submitter's contact e-mail are read from the
-"GitHub repository" and "Contact e-mail" fields of the issue form
-(.github/ISSUE_TEMPLATE/submit-add-on.yml) in the issue event; the e-mail is
-required then, and goes in the entry as "contact". An issue the UA Universe
+With --event, the repo, the release tag and the submitter's contact e-mail are read
+from the "GitHub repository", "Release tag" and "Contact e-mail" fields of the issue
+form (.github/ISSUE_TEMPLATE/submit-add-on.yml) in the issue event. A blank tag
+checks the latest release (not a draft or pre-release); a tag checks that release,
+which must not be a draft or pre-release either. The e-mail is required then, and goes in the entry as "contact". An issue the UA Universe
 Marketplace App opened for a builder (universe.uaudio.com's Publish) needs no
 e-mail and puts none in the public entry: Universe already knows who they are. With
 --registry, a repo already listed there is refused. With --json, the result is
@@ -37,12 +38,14 @@ import re
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
 API = "https://api.github.com"
 FORM_FIELD = "GitHub repository"     # the label of the form's add_on_repository input
 CONTACT_FIELD = "Contact e-mail"     # the label of the form's contact_email input
+TAG_FIELD = "Release tag"            # the label of the form's release_tag input
 MAX_DOWNLOAD_BYTES = 200 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1024 * 1024     # as LUNA's kMaxManifestBytes
 USER_AGENT = "uaudio-labs-marketplace-check"
@@ -276,10 +279,16 @@ def check_file(path, file_name, problems):
     return add_ons
 
 
-def check(text, registry=None, contact=None, contact_required=False):
-    """The result for a submitted repo URL: ok, problems, and what the workflow needs."""
+def check(text, registry=None, contact=None, contact_required=False, tag=None):
+    """The result for a submitted repo URL: ok, problems, and what the workflow needs.
+    With a tag, the release with that tag is checked instead of the latest one."""
     result = {"ok": False, "input": text or "", "problems": [], "files": []}
     problems = result["problems"]
+    if tag is not None:
+        result["requested_tag"] = tag
+        if not is_tag(tag):
+            problems.append(f"The release tag ({tag!r}) is not a tag name the marketplace can list.")
+            return result
     if contact is None and contact_required:
         problems.append("Enter a contact e-mail.")
     elif contact is not None and not is_email(contact):
@@ -312,20 +321,31 @@ def check(text, registry=None, contact=None, contact_required=False):
     if info.get("archived"):
         problems.append("The repository is archived.")
 
-    status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
-    if status != 200 or not release:
-        problems.append("The repository has no published release. Publish a release (not a draft or pre-release) with a .lunaaddon attached.")
-        return result
+    if tag is None:
+        which = "The latest release"
+        status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
+        if status != 200 or not release:
+            problems.append("The repository has no published release. Publish a release (not a draft or pre-release) with a .lunaaddon attached.")
+            return result
+    else:
+        which = f"The release {tag}"
+        status, release = api_get(f"/repos/{owner}/{repo}/releases/tags/{urllib.parse.quote(tag, safe='')}")
+        if status != 200 or not release:
+            problems.append(f"The repository has no published release with the tag {tag}. Check the tag, or leave it blank to submit the latest release.")
+            return result
+        if release.get("draft") or release.get("prerelease"):
+            problems.append(f"{which} is a draft or pre-release. Publish it as a full release, or submit another one.")
+            return result
     result["tag"] = release.get("tag_name", "")
     if not is_tag(result["tag"]):
-        problems.append(f"The latest release's tag ({result['tag']!r}) is not a tag name the marketplace can list.")
+        problems.append(f"{which}'s tag ({result['tag']!r}) is not a tag name the marketplace can list.")
         return result
     # The release checked here is the one the entry records; submit again for a new one.
     entry = result["entry"]
     result["entry"] = {"github": entry.pop("github"), "tag": result["tag"], **entry}
     assets = [a for a in release.get("assets", []) if a.get("name", "").lower().endswith(".lunaaddon")]
     if not assets:
-        problems.append(f"The latest release ({result['tag']}) has no .lunaaddon file attached.")
+        problems.append(f"{which} ({result['tag']}) has no .lunaaddon file attached.")
         return result
 
     with tempfile.TemporaryDirectory() as folder:
@@ -360,7 +380,11 @@ def markdown(result):
         lines.append("")
         lines += [f"- {p}" for p in result["problems"]]
         lines.append("")
-        lines.append("Fix the repository or its latest release, then edit this issue (any change) to check it again.")
+        release = "the release" if result.get("requested_tag") else "its latest release"
+        lines.append(f"Fix the repository or {release}, then edit this issue (any change) to check it again.")
+    if is_tag(result.get("requested_tag")) and "`" not in result["requested_tag"]:
+        # After the first line, which Universe's submissions.parse_check reads for the version.
+        lines[1:1] = ["", f"Tag `{result['requested_tag']}`"]
     for file in result["files"]:
         if not file["add_ons"]:
             continue
@@ -379,6 +403,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("repo", nargs="?", help="https://github.com/<owner>/<repo>")
     parser.add_argument("--event", help="an issues event (GITHUB_EVENT_PATH) to read the repo from")
+    parser.add_argument("--tag", help="the release to check, instead of the latest (read from the issue with --event)")
     parser.add_argument("--contact", help="the submitter's e-mail, for the entry (read from the issue with --event)")
     parser.add_argument("--registry", help="the add_ons folder, to refuse a repo already listed")
     parser.add_argument("--json", help="write the result here")
@@ -386,12 +411,13 @@ def main():
     if bool(args.repo) == bool(args.event):
         parser.error("give a repo URL or --event")
 
-    if args.event and args.contact:
-        parser.error("--contact is read from the issue with --event")
+    if args.event and (args.contact or args.tag):
+        parser.error("--contact and --tag are read from the issue with --event")
     text = repo_from_issue(args.event) if args.event else args.repo
     universe = bool(args.event) and opened_by_universe(args.event)
     contact = None if universe else field_from_issue(args.event, CONTACT_FIELD) if args.event else args.contact
-    result = check(text, args.registry, contact, contact_required=bool(args.event) and not universe)
+    tag = field_from_issue(args.event, TAG_FIELD) if args.event else args.tag
+    result = check(text, args.registry, contact, contact_required=bool(args.event) and not universe, tag=tag)
     result["comment"] = markdown(result)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
