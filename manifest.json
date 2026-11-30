@@ -26,6 +26,15 @@
             }
         },
         {
+            "github": "https://github.com/shawngrona/luna-pin-test",
+            "tag": "v1.0.0",
+            "release": {
+                "tag": "v1.0.0",
+                "asset": "Newb.lunaaddon",
+                "sha256": "597421886dbd49564510ec17d156191c284a829400ff7e4b5f08bd626e4cc4bd"
+            }
+        },
+        {
             "github": "https://github.com/uaudio-labs/markers",
             "tag": "0.1.0"
         },
