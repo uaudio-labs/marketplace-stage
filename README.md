@@ -26,7 +26,7 @@ submit again for each new release.
 
 ### What is checked
 
-The contact e-mail is an e-mail address. The repository is public and not already listed, and its latest release (or the release whose tag the issue gives, which must not be a draft or pre-release) has at least one
+The contact e-mail is an e-mail address. The repository is public and not already listed (unless the issue gives a release tag other than the listed one, which updates the listing), and its latest release (or the release whose tag the issue gives, which must not be a draft or pre-release) has at least one
 `.lunaaddon`. Each `.lunaaddon` is a zip whose shallowest `manifest.json` (outside `__MACOSX`)
 declares at least one Add On with `name`, `id`, exactly one of `html` and `url`, and `width` and
 `height` when it opens in a window (the default `target`). The `html` and `icon` files it names
