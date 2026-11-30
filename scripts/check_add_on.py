@@ -425,7 +425,7 @@ def markdown(result):
     if is_tag(result.get("requested_tag")) and "`" not in result["requested_tag"]:
         # After the first line, which Universe's submissions.parse_check reads for the version.
         lines[1:1] = ["", f"Tag `{result['requested_tag']}`"]
-        if result.get("update") and "`" not in result["update"]:
+        if result["ok"] and result.get("update") and "`" not in result["update"]:
             lines[3:3] = ["", f"Updates the listed release `{result['update']}`."]
     for file in result["files"]:
         if not file["add_ons"]:
