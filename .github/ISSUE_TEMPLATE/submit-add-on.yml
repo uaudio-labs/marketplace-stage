@@ -8,11 +8,11 @@ body:
       value: |
         LUNA fills this in when you choose **Submit** in Settings > ADD ONS > MARKETPLACE.
 
-        Your repository must be public, and its latest release (not a draft or pre-release), or the
-        release whose tag you enter, must have a `.lunaaddon` file attached. Once you create this
-        issue, a check runs on that release and comments here. If it passes, a branch adding your repository is pushed for review, and
-        the Add On appears in LUNA once Universal Audio merges it. Later releases are listed
-        automatically; you don't need to submit again.
+        Your repository must be public, and its latest release (not a draft or pre-release) must have
+        a `.lunaaddon` file attached. Once you create this issue, a check runs on that release and
+        comments here. If it passes, a branch adding your repository is pushed for review, and
+        the Add On appears in LUNA once Universal Audio merges it. To list a newer release of an
+        Add On already in the marketplace, publish it and submit the repository again.
   - type: input
     id: add_on_repository
     attributes:
@@ -22,14 +22,6 @@ body:
     validations:
       required: true
   - type: input
-    id: release_tag
-    attributes:
-      label: Release tag
-      description: The tag of the release to submit (optional). Leave it blank to submit the latest release.
-      placeholder: v1.0.0
-    validations:
-      required: false
-  - type: input
     id: contact_email
     attributes:
       label: Contact e-mail
@@ -37,6 +29,19 @@ body:
       placeholder: you@example.com
     validations:
       required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      description: >-
+        Universal Audio lists only Add Ons their builders are free to share. Submissions with
+        recordings, MIDI, other companies' product names or confidential material are reviewed
+        by hand, and a listed Add On can be taken down if its owner asks.
+      options:
+        - label: >-
+            I made everything in this Add On (code, sounds, images, fonts and text), or have
+            permission to share it, and it contains nothing confidential.
+          required: true
   - type: textarea
     id: notes
     attributes:
