@@ -10,7 +10,10 @@ Add On needs "name" (or the older "title"), "id", exactly one of "html" and "url
 and, when it opens in a window (the default "target"), "width" and "height".
 
 Nothing in the release is run: each .lunaaddon is downloaded and its zip directory
-and manifest are read. The entry records the checked release's tag as "tag".
+and manifest are read. The entry records the checked release's tag as "tag". When a
+tag was asked for, the release must have exactly one .lunaaddon, with a GitHub
+"digest" its download matches, and the entry also records
+"release": {"tag", "asset" (the file's name), "sha256" (the digest's hex)}.
 
 Usage:
     check_add_on.py https://github.com/<owner>/<repo> [--tag <tag>] [--contact <e-mail>]
@@ -31,6 +34,7 @@ GITHUB_TOKEN, when set, is sent to api.github.com only (never with a download).
 """
 
 import argparse
+import hashlib
 import json
 import os
 import posixpath
@@ -57,6 +61,8 @@ REPO_RE = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
 # issue's performed_via_github_app itself, so nobody else can claim it.
 UNIVERSE_APP_ID = 5545873
 # A release tag as git allows it in a ref name, without whitespace or control characters.
+# GitHub's "digest" of a release asset.
+DIGEST_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
 TAG_RE = re.compile(r"^(?!.*\.\.)(?!.*@\{)(?![./-])[^\x00-\x20\x7f~^:?*\[\\]{1,255}(?<![./])(?<!\.lock)$")
 # A plain address: no spaces, quotes, brackets or markdown, and a dotted domain.
 EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$")
@@ -157,19 +163,21 @@ def api_get(path):
 
 
 def download(url, path):
-    """Downloads a public release asset, without any token. False when it is larger
-    than MAX_DOWNLOAD_BYTES."""
+    """Downloads a public release asset, without any token. Its sha256 (hex), or None
+    when it is larger than MAX_DOWNLOAD_BYTES."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     total = 0
+    sha256 = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=120) as response, open(path, "wb") as out:
         while True:
             chunk = response.read(1024 * 1024)
             if not chunk:
-                return True
+                return sha256.hexdigest()
             total += len(chunk)
             if total > MAX_DOWNLOAD_BYTES:
-                return False
+                return None
             out.write(chunk)
+            sha256.update(chunk)
 
 
 def find_manifest(names):
@@ -347,6 +355,18 @@ def check(text, registry=None, contact=None, contact_required=False, tag=None):
     if not assets:
         problems.append(f"{which} ({result['tag']}) has no .lunaaddon file attached.")
         return result
+    if tag is not None:
+        # The entry pins one file by its digest, which LUNA checks before installing it.
+        if len(assets) != 1:
+            problems.append(f"{which} has {len(assets)} .lunaaddon files attached. A release submitted by its tag must have exactly one.")
+            return result
+        digest = DIGEST_RE.match(assets[0].get("digest") or "")
+        if not digest:
+            problems.append(f"GitHub has no sha256 digest for {assets[0]['name']}. Upload it to the release again.")
+            return result
+        result["entry"] = {"github": result["entry"]["github"], "tag": result["tag"],
+                           "release": {"tag": result["tag"], "asset": assets[0]["name"], "sha256": digest.group(1)},
+                           **{k: v for k, v in result["entry"].items() if k not in ("github", "tag")}}
 
     with tempfile.TemporaryDirectory() as folder:
         for index, asset in enumerate(assets):
@@ -356,8 +376,13 @@ def check(text, registry=None, contact=None, contact_required=False, tag=None):
                 continue
             path = os.path.join(folder, f"{index}.zip")
             try:
-                if not download(asset["browser_download_url"], path):
+                sha256 = download(asset["browser_download_url"], path)
+                if sha256 is None:
                     problems.append(f"{file_name} is larger than {MAX_DOWNLOAD_BYTES // (1024 * 1024)} MB.")
+                    continue
+                pinned = result["entry"].get("release")
+                if pinned and sha256 != pinned["sha256"]:
+                    problems.append(f"{file_name} does not match its GitHub digest.")
                     continue
             except (urllib.error.URLError, OSError) as error:
                 problems.append(f"{file_name} could not be downloaded ({error}).")
