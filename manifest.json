@@ -1,7 +1,179 @@
 {
     "add_ons": [
         {
+            "github": "https://github.com/alexd0001/luna-settings-reset-downloads",
+            "tag": "v0.2.1"
+        },
+        {
+            "github": "https://github.com/alexd0001/song-batch-downloads",
+            "tag": "v0.6.4"
+        },
+        {
+            "github": "https://github.com/andresandiah/Logic-Importer",
+            "tag": "0.2.0"
+        },
+        {
+            "github": "https://github.com/audioplanet/luna-default-inserts",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/audioplanet/luna-import-export",
+            "tag": "v0.3.0"
+        },
+        {
+            "github": "https://github.com/audioplanet/luna-song-bounce",
+            "tag": "v0.4.3"
+        },
+        {
+            "github": "https://github.com/blacksonix/Ghost-MIDI-Editor-v1.0-Release",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/cp666-dev/assistive-intelligence",
+            "tag": "v0.2.0"
+        },
+        {
+            "github": "https://github.com/cp666-dev/interdaw",
+            "tag": "1.0.0"
+        },
+        {
+            "github": "https://github.com/cp666-dev/sdk-controller",
+            "tag": "v1.0.1"
+        },
+        {
+            "github": "https://github.com/cp666-dev/spark-mcp",
+            "tag": "v1.0.1"
+        },
+        {
+            "github": "https://github.com/dawnchorus-audio/ai-voice-sound-unit",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/denisb3142/midi-list-editor",
+            "tag": "v1.0.1"
+        },
+        {
+            "github": "https://github.com/Djruzicka/Noir-Synth",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/DrGoo1/StudioMind-MIDI-Drum-Editor",
+            "tag": "v0.2.19"
+        },
+        {
+            "github": "https://github.com/elderberry/luna-track-notes",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/ab-monitor",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Arranger",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/compact-mixer",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Cue-Mixes",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Fades",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/LunaSuite",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/MIDI-Capture",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/MIDI-Creator",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/MIDI-Transform",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Modulators",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Stems-Versions",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Step-Dice",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Strummer",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/ToolBox",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/V-Aling",
+            "tag": "V0.9.2"
+        },
+        {
+            "github": "https://github.com/fedetrillo/VariSpeed",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/fedetrillo/Vocal-Trim",
+            "tag": "V1.0.0"
+        },
+        {
+            "github": "https://github.com/FormDevelopment/signal-map",
+            "tag": "v0.1.7"
+        },
+        {
+            "github": "https://github.com/fourdogslong/loop-lock",
+            "tag": "v0.3.17"
+        },
+        {
+            "github": "https://github.com/Fourdogslong/Luna-Batch-Track-Rename-Add-On",
+            "tag": "v0.1.1"
+        },
+        {
+            "github": "https://github.com/fourdogslong/Luna-File-Browser-Add-On",
+            "tag": "v1.0.64"
+        },
+        {
             "github": "https://github.com/fwilson-glitch/my-add-on",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/humphrey6120-bit/gainstaging",
+            "tag": "v1.0.1"
+        },
+        {
+            "github": "https://github.com/humphrey6120-bit/phase-align",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/humphrey6120-bit/recording-level",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/iamadan/LUNA-to-NI-Kontrol-Mk3",
+            "tag": "v2.4.1"
+        },
+        {
+            "github": "https://github.com/jacobbrakow/console-mixer-releases",
+            "tag": "v1.0.2"
+        },
+        {
+            "github": "https://github.com/jacobsilver2/track-view",
             "tag": "v0.1.0"
         },
         {
@@ -9,8 +181,92 @@
             "tag": "0.1.1"
         },
         {
+            "github": "https://github.com/johanze-ops/luna-sample-browser",
+            "tag": "v0.2.0"
+        },
+        {
+            "github": "https://github.com/johanze-ops/mix-snapshots",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/johanze-ops/pushdesk-luna",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/johanze-ops/session-transpose",
+            "tag": "v0.1.1"
+        },
+        {
+            "github": "https://github.com/johanze-ops/session-versions",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/julianprindle/vinyl-stop",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/luna-universe-community/universe-pulse-aa5e",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/luna-universe-community/universe-track-glow-4ba7",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/midfield23/Feeds",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/midfield23/Margin",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/midfield23/Phases",
+            "tag": "v0.1.1"
+        },
+        {
+            "github": "https://github.com/midfield23/preset-finder",
+            "tag": "v0.2.2"
+        },
+        {
+            "github": "https://github.com/MitchStein/global-stereo-to-mono",
+            "tag": "v0.3.0"
+        },
+        {
+            "github": "https://github.com/mjmakki13-cloud/uf8-trim-and-phase",
+            "tag": "v0.5.2"
+        },
+        {
+            "github": "https://github.com/neiliussattinius/swipe-comping",
+            "tag": "v0.2.2"
+        },
+        {
             "github": "https://github.com/nohumans-com/midi-learn",
             "tag": "0.4.1"
+        },
+        {
+            "github": "https://github.com/pablortiz/MidiDigger",
+            "tag": "Midi-Digger"
+        },
+        {
+            "github": "https://github.com/rmcgaughey-prog/bar-beat",
+            "tag": "v0.2.4"
+        },
+        {
+            "github": "https://github.com/rmcgaughey-prog/cliptrace",
+            "tag": "v0.1.3"
+        },
+        {
+            "github": "https://github.com/rmcgaughey-prog/luna-track-show-hide",
+            "tag": "v0.4.1"
+        },
+        {
+            "github": "https://github.com/rmcgaughey-prog/Quantize-LUNA-Add-On",
+            "tag": "v0.4.2"
+        },
+        {
+            "github": "https://github.com/ryasixx/luna-ai-bridge",
+            "tag": "v0.1.3"
         },
         {
             "github": "https://github.com/shawngrona/luna-comp-machine",
@@ -21,8 +277,40 @@
             "tag": "v1.0.0"
         },
         {
+            "github": "https://github.com/shawnist/listening-booth",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/shawnist/ox-tone-recall",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/tait-adam/a-better-solo",
+            "tag": "v0.1.3"
+        },
+        {
+            "github": "https://github.com/tait-adam/floating-markers",
+            "tag": "v0.1.3"
+        },
+        {
+            "github": "https://github.com/tarynov-web/luna-selection-inspector",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/tarynov-web/media-browser",
+            "tag": "v1.0.3"
+        },
+        {
+            "github": "https://github.com/tyerexua/frosty-faders",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/uaudio-labs/falling-notes",
+            "tag": "0.2.0"
+        },
+        {
             "github": "https://github.com/uaudio-labs/markers",
-            "tag": "0.1.0"
+            "tag": "0.1.1"
         },
         {
             "github": "https://github.com/uaudio-labs/midi-notation",
@@ -39,6 +327,30 @@
         {
             "github": "https://github.com/uaudio-labs/video-window",
             "tag": "0.1.4"
+        },
+        {
+            "github": "https://github.com/voltperoctave/a-box-of-useful-implements-luna",
+            "tag": "v0.1.0"
+        },
+        {
+            "github": "https://github.com/voltperoctave/breakchopper-luna",
+            "tag": "v0.2.0-beta"
+        },
+        {
+            "github": "https://github.com/voltperoctave/convertible-luna",
+            "tag": "v0.5.0-beta"
+        },
+        {
+            "github": "https://github.com/voltperoctave/glow-job-luna",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/voltperoctave/percussive-maintenance-luna",
+            "tag": "v1.0.0"
+        },
+        {
+            "github": "https://github.com/voltperoctave/two-timer-luna",
+            "tag": "v1.0.0"
         },
         {
             "github": "https://github.com/vvozmitsel-uaudio/sound-browser",
