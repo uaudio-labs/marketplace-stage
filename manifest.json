@@ -31,6 +31,16 @@
             ]
         },
         {
+            "github": "https://github.com/shawngrona/luna-arpmax",
+            "tag": "v0.1.0",
+            "files": [
+                {
+                    "name": "arpmax.lunaaddon",
+                    "sha256": "21503ff61eebd66e8609f1d5b085012a428ac3a080b8fe098067edda000420ec"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/shawngrona/luna-comp-machine",
             "tag": "v1.0.0",
             "files": [
