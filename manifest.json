@@ -32,11 +32,11 @@
         },
         {
             "github": "https://github.com/shawngrona/luna-arpmax",
-            "tag": "v0.2.0",
+            "tag": "v0.3.0",
             "files": [
                 {
                     "name": "arpmax.lunaaddon",
-                    "sha256": "f17947935cdaf0b4715be59536b6111b97b15b43fdd994ce0a4feb9a184f3fdc"
+                    "sha256": "3edc240c50e824c049d929894ba82d1ed9fc4496fac1b1cf689328bd3a314688"
                 }
             ]
         },
