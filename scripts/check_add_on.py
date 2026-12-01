@@ -70,7 +70,7 @@ REPO_RE = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
 UNIVERSE_APP_ID = 5545873
 # The App opens issues as its own bot user (performed_via_github_app is then empty).
 # Only the App can act as that user, and a bot's id can't be taken by anyone else.
-UNIVERSE_BOT_ID = 350430415          # ua-universe-marketplace[bot]
+UNIVERSE_BOT_ID = 358915749          # ua-universe-marketplace[bot]
 # A release tag as git allows it in a ref name, without whitespace or control characters.
 TAG_RE = re.compile(r"^(?!.*\.\.)(?!.*@\{)(?![./-])[^\x00-\x20\x7f~^:?*\[\\]{1,255}(?<![./])(?<!\.lock)$")
 # A plain address: no spaces, quotes, brackets or markdown, and a dotted domain.
