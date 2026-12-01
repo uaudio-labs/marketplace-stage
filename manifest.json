@@ -2,47 +2,113 @@
     "add_ons": [
         {
             "github": "https://github.com/fwilson-glitch/my-add-on",
-            "tag": "v0.1.0"
+            "tag": "v0.1.0",
+            "files": [
+                {
+                    "name": "transport-remote.lunaaddon",
+                    "sha256": "f5bd034f25b0923d7feaa8818996a4d19941605ce950cb17ad5db96020420ba7"
+                }
+            ]
         },
         {
             "github": "https://github.com/jhaydon111/luna-add-ons",
-            "tag": "0.1.1"
+            "tag": "0.1.1",
+            "files": [
+                {
+                    "name": "610-console.lunaaddon",
+                    "sha256": "913ecd1f8f29a046dc68a2c221161720721e9a8f4039bc671f204ce80087af54"
+                }
+            ]
         },
         {
             "github": "https://github.com/nohumans-com/midi-learn",
-            "tag": "0.4.1"
+            "tag": "0.4.1",
+            "files": [
+                {
+                    "name": "midi-learn.lunaaddon",
+                    "sha256": "82b027d272458c60cd5e2822a67f23e08472ff3e5874c701a0bdea706bd6cc28"
+                }
+            ]
         },
         {
             "github": "https://github.com/shawngrona/luna-comp-machine",
-            "tag": "v1.0.0"
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "Comp-Machine.lunaaddon",
+                    "sha256": "a78fa1bf471eea5e9d37982ed549bc20805ce3164e20a1ba7595441cd14f584f"
+                }
+            ]
         },
         {
             "github": "https://github.com/shawngrona/luna-newb",
-            "tag": "v1.0.0"
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "Newb.lunaaddon",
+                    "sha256": "597421886dbd49564510ec17d156191c284a829400ff7e4b5f08bd626e4cc4bd"
+                }
+            ]
         },
         {
             "github": "https://github.com/uaudio-labs/markers",
-            "tag": "0.1.0"
+            "tag": "0.1.0",
+            "files": [
+                {
+                    "name": "markers.lunaaddon",
+                    "sha256": "4e68f2bab529b58ca91a0ee20e0e860b79571ceb4c1f27999713e0cca6fc3f5a"
+                }
+            ]
         },
         {
             "github": "https://github.com/uaudio-labs/midi-notation",
-            "tag": "0.1.3"
+            "tag": "0.1.3",
+            "files": [
+                {
+                    "name": "midi-notation.lunaaddon",
+                    "sha256": "f0611982470e23d79edf6d330705b5b99a5d0d33bf557312f9493e90b3e3fec1"
+                }
+            ]
         },
         {
             "github": "https://github.com/uaudio-labs/moon-walker",
-            "tag": "0.2.1"
+            "tag": "0.2.1",
+            "files": [
+                {
+                    "name": "moon-walker.lunaaddon",
+                    "sha256": "2b8b8500632ad9f369db8fba0b377d938cf85823ecd79208487638f6c3b0ad21"
+                }
+            ]
         },
         {
             "github": "https://github.com/uaudio-labs/studiolo",
-            "tag": "0.1.10"
+            "tag": "0.1.10",
+            "files": [
+                {
+                    "name": "studiolo.lunaaddon",
+                    "sha256": "a555f7d524bc2cb22d6979dd19cf50992b18d5b7624535276ad0dcd8ee790082"
+                }
+            ]
         },
         {
             "github": "https://github.com/uaudio-labs/video-window",
-            "tag": "0.1.4"
+            "tag": "0.1.4",
+            "files": [
+                {
+                    "name": "video-window.lunaaddon",
+                    "sha256": "e85a1ce78892dca68ae9ddc71090f2040e7a5caf142284a19a84f7950c44908e"
+                }
+            ]
         },
         {
             "github": "https://github.com/vvozmitsel-uaudio/sound-browser",
-            "tag": "v0.2.1"
+            "tag": "v0.2.1",
+            "files": [
+                {
+                    "name": "sound-browser.lunaaddon",
+                    "sha256": "dde7e972ff212efdb28d7f7bfea35e023c27b85f20f1d3a84123340f450302b6"
+                }
+            ]
         }
     ]
 }
