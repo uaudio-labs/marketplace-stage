@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/shawngrona/luna-comp-machine",
     "tag": "v1.0.0",
-    "contact": "shawngrona@gmail.com"
+    "contact": "shawngrona@gmail.com",
+    "files": [
+        {
+            "name": "Comp-Machine.lunaaddon",
+            "sha256": "a78fa1bf471eea5e9d37982ed549bc20805ce3164e20a1ba7595441cd14f584f"
+        }
+    ]
 }

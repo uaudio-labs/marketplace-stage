@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/uaudio-labs/video-window",
-    "tag": "0.1.4"
+    "tag": "0.1.4",
+    "files": [
+        {
+            "name": "video-window.lunaaddon",
+            "sha256": "e85a1ce78892dca68ae9ddc71090f2040e7a5caf142284a19a84f7950c44908e"
+        }
+    ]
 }

@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/vvozmitsel-uaudio/sound-browser",
-    "tag": "v0.2.1"
+    "tag": "v0.2.1",
+    "files": [
+        {
+            "name": "sound-browser.lunaaddon",
+            "sha256": "dde7e972ff212efdb28d7f7bfea35e023c27b85f20f1d3a84123340f450302b6"
+        }
+    ]
 }
