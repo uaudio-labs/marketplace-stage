@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks that a GitHub repo can be listed in the LUNA Add On Marketplace.
 
-The repo must be public, and its latest release (or the release with the tag asked
-for) must have at least one .lunaaddon attached. Each .lunaaddon must be a zip holding a manifest.json that LUNA reads as
+The repo must be public, and its latest release must have at least one .lunaaddon
+attached. Each .lunaaddon must be a zip holding a manifest.json that LUNA reads as
 at least one Add On, with the files the manifest names ("html", "icon") inside it.
 The rules follow LUNA's (Rack_AddOn::FromVar() and Rack_AddOnMarketplace in
 hbsystem): the manifest is the shallowest manifest.json outside __MACOSX, and each
@@ -10,10 +10,10 @@ Add On needs "name" (or the older "title"), "id", exactly one of "html" and "url
 and, when it opens in a window (the default "target"), "width" and "height".
 
 Nothing in the release is run: each .lunaaddon is downloaded and its zip directory
-and manifest are read. The entry records the checked release's tag as "tag". When a
-tag was asked for, the release must have exactly one .lunaaddon, with a GitHub
-"digest" its download matches, and the entry also records
-"release": {"tag", "asset" (the file's name), "sha256" (the digest's hex)}.
+and manifest are read. The entry records the checked release's tag as "tag", and the
+name and SHA-256 of each of its .lunaaddon files as "files", so LUNA can tell when a
+release's files were replaced after it was checked. Where GitHub gives an asset's own
+digest, the download must match it.
 
 The content checks then look for what a person should judge before the Add On is
 listed: profanity and slurs (rules/blocked_words.txt) in the repo's name and
@@ -25,17 +25,16 @@ submission; the workflow holds it for a maintainer instead of merging it. A form
 must also tick the "Rights" box, confirming the builder may share everything in it.
 
 Usage:
-    check_add_on.py https://github.com/<owner>/<repo> [--tag <tag>] [--contact <e-mail>]
+    check_add_on.py https://github.com/<owner>/<repo> [--contact <e-mail>]
     check_add_on.py --event "$GITHUB_EVENT_PATH" --registry add_ons --json result.json
 
-With --event, the repo, the release tag and the submitter's contact e-mail are read
-from the "GitHub repository", "Release tag" and "Contact e-mail" fields of the issue
-form (.github/ISSUE_TEMPLATE/submit-add-on.yml) in the issue event. A blank or missing
-tag checks the latest release (not a draft or pre-release); a tag checks that release,
-which must not be a draft or pre-release either. The e-mail is required then, and goes in the entry as "contact". An issue the UA Universe
+With --event, the repo and the submitter's contact e-mail are read from the
+"GitHub repository" and "Contact e-mail" fields of the issue form
+(.github/ISSUE_TEMPLATE/submit-add-on.yml) in the issue event; the e-mail is
+required then, and goes in the entry as "contact". An issue the UA Universe
 Marketplace App opened for a builder (universe.uaudio.com's Publish) needs no
 e-mail and puts none in the public entry: Universe already knows who they are. With
---registry, a repo already listed there is an update: it passes only when the checked
+--registry, a repo already listed there is an update: it passes only when its latest
 release's tag differs from the listed one, and its entry keeps the listed fields
 ("private", and "contact" unless a new e-mail is given). With --json, the result is
 written for the workflow; the exit status is then 0 whether or not the repo
@@ -53,14 +52,12 @@ import re
 import sys
 import tempfile
 import urllib.error
-import urllib.parse
 import urllib.request
 import zipfile
 
 API = "https://api.github.com"
 FORM_FIELD = "GitHub repository"     # the label of the form's add_on_repository input
 CONTACT_FIELD = "Contact e-mail"     # the label of the form's contact_email input
-TAG_FIELD = "Release tag"            # the label of the form's release_tag input
 MAX_DOWNLOAD_BYTES = 200 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1024 * 1024     # as LUNA's kMaxManifestBytes
 USER_AGENT = "uaudio-labs-marketplace-check"
@@ -73,12 +70,12 @@ REPO_RE = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
 UNIVERSE_APP_ID = 5545873
 # The App opens issues as its own bot user (performed_via_github_app is then empty).
 # Only the App can act as that user, and a bot's id can't be taken by anyone else.
-UNIVERSE_BOT_ID = 358915749          # ua-universe-marketplace[bot]
+UNIVERSE_BOT_ID = 350430415          # ua-universe-marketplace[bot]
 # A release tag as git allows it in a ref name, without whitespace or control characters.
-# GitHub's "digest" of a release asset.
-DIGEST_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
 TAG_RE = re.compile(r"^(?!.*\.\.)(?!.*@\{)(?![./-])[^\x00-\x20\x7f~^:?*\[\\]{1,255}(?<![./])(?<!\.lock)$")
 # A plain address: no spaces, quotes, brackets or markdown, and a dotted domain.
+# A lower-case hex SHA-256, as the entry's "files" record it.
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$")
 
 # The content checks. What they find never fails a submission: it holds the submission
@@ -146,6 +143,31 @@ def is_email(text):
 
 def is_tag(text):
     return isinstance(text, str) and bool(TAG_RE.match(text))
+
+
+def is_sha256(text):
+    return isinstance(text, str) and bool(SHA256_RE.match(text))
+
+
+def files_problem(files):
+    """What is wrong with an entry's "files", or None: a non-empty list of
+    {"name": "<file>.lunaaddon", "sha256": "<64 lower-case hex digits>"}, one per file
+    name (ignoring case), with nothing else in it."""
+    if not isinstance(files, list) or not files:
+        return "\"files\" is not a list of the release's .lunaaddon files"
+    names = set()
+    for file in files:
+        if not isinstance(file, dict) or set(file) != {"name", "sha256"}:
+            return "each of \"files\" must be {\"name\": ..., \"sha256\": ...}"
+        name = file["name"]
+        if not isinstance(name, str) or not name.lower().endswith(".lunaaddon") or "/" in name or "\\" in name:
+            return f"\"files\": {name!r} is not a .lunaaddon file name"
+        if name.lower() in names:
+            return f"\"files\" lists {name} twice"
+        names.add(name.lower())
+        if not is_sha256(file["sha256"]):
+            return f"\"files\": the sha256 of {name} is not 64 lower-case hex digits"
+    return None
 
 
 def repo_from_string(text):
@@ -246,21 +268,31 @@ def api_get(path):
 
 
 def download(url, path):
-    """Downloads a public release asset, without any token. Its sha256 (hex), or None
-    when it is larger than MAX_DOWNLOAD_BYTES."""
+    """Downloads a public release asset, without any token. Its SHA-256 (lower-case
+    hex), or None when it is larger than MAX_DOWNLOAD_BYTES."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     total = 0
-    sha256 = hashlib.sha256()
+    digest = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=120) as response, open(path, "wb") as out:
         while True:
             chunk = response.read(1024 * 1024)
             if not chunk:
-                return sha256.hexdigest()
+                return digest.hexdigest()
             total += len(chunk)
             if total > MAX_DOWNLOAD_BYTES:
                 return None
+            digest.update(chunk)
             out.write(chunk)
-            sha256.update(chunk)
+
+
+def asset_digest_problem(asset, sha256):
+    """What is wrong when GitHub's own digest of an asset ("sha256:<hex>", given for
+    assets uploaded since mid 2025) is not the SHA-256 of what was downloaded, or None."""
+    digest = asset.get("digest")
+    if isinstance(digest, str) and digest.lower().startswith("sha256:") and digest[7:].lower() != sha256:
+        return (f"{asset['name']} did not match GitHub's SHA-256 for it (it may have been replaced while it "
+                "was being checked). Edit this issue to check it again.")
+    return None
 
 
 def find_manifest(names):
@@ -451,18 +483,12 @@ def check_file(path, file_name, problems, findings=None, ua_owned=False):
     return add_ons
 
 
-def check(text, registry=None, contact=None, contact_required=False, rights_confirmed=True, tag=None):
+def check(text, registry=None, contact=None, contact_required=False, rights_confirmed=True):
     """The result for a submitted repo URL: ok, problems, review (what a maintainer must
-    look at before it is listed), and what the workflow needs. With a tag, the release
-    with that tag is checked instead of the latest one."""
+    look at before it is listed), and what the workflow needs."""
     result = {"ok": False, "input": text or "", "problems": [], "review": [], "files": []}
     problems = result["problems"]
     findings = {}
-    if tag is not None:
-        result["requested_tag"] = tag
-        if not is_tag(tag):
-            problems.append(f"The release tag ({tag!r}) is not a tag name the marketplace can list.")
-            return result
     if not rights_confirmed:
         problems.append("Tick the box under \"Rights\" to confirm you made everything in the Add On or have permission to share it. "
                         "(If this issue has no Rights box, edit it and add a line \"### Rights\" followed by "
@@ -506,54 +532,27 @@ def check(text, registry=None, contact=None, contact_required=False, rights_conf
     if info.get("archived"):
         problems.append("The repository is archived.")
 
-    if tag is None:
-        which = "The latest release"
-        status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
-        if status != 200 or not release:
-            problems.append("The repository has no published release. Publish a release (not a draft or pre-release) with a .lunaaddon attached.")
-            return result
-    else:
-        which = f"The release {tag}"
-        status, release = api_get(f"/repos/{owner}/{repo}/releases/tags/{urllib.parse.quote(tag, safe='')}")
-        if status != 200 or not release:
-            problems.append(f"The repository has no published release with the tag {tag}. Check the tag, or leave it blank to submit the latest release.")
-            return result
-        if release.get("draft") or release.get("prerelease"):
-            problems.append(f"{which} is a draft or pre-release. Publish it as a full release, or submit another one.")
-            return result
+    status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
+    if status != 200 or not release:
+        problems.append("The repository has no published release. Publish a release (not a draft or pre-release) with a .lunaaddon attached.")
+        return result
     result["tag"] = release.get("tag_name", "")
     scan_text(release.get("name") or "", "the release's name", findings, ua_owned)
     scan_text(release.get("body") or "", "the release's notes", findings, ua_owned)
     if not is_tag(result["tag"]):
-        problems.append(f"{which}'s tag ({result['tag']!r}) is not a tag name the marketplace can list.")
+        problems.append(f"The latest release's tag ({result['tag']!r}) is not a tag name the marketplace can list.")
         return result
     if "listed_tag" in result and result["listed_tag"] == result["tag"]:
-        if tag is None:
-            problems.append(f"{info['full_name']} is already in the marketplace with its latest release ({result['tag']}). "
-                            "Publish a new release, then submit again.")
-        else:
-            problems.append(f"{info['full_name']} is already in the marketplace at {tag}. Enter the tag of another release to update it.")
+        problems.append(f"{info['full_name']} is already in the marketplace with its latest release ({result['tag']}). "
+                        "Publish a new release, then submit again.")
         return result
     # The release checked here is the one the entry records; submit again for a new one.
     entry = result["entry"]
     result["entry"] = {"github": entry.pop("github"), "tag": result["tag"], **entry}
     assets = [a for a in release.get("assets", []) if a.get("name", "").lower().endswith(".lunaaddon")]
     if not assets:
-        problems.append(f"{which} ({result['tag']}) has no .lunaaddon file attached.")
+        problems.append(f"The latest release ({result['tag']}) has no .lunaaddon file attached.")
         return result
-    if tag is not None:
-        # The entry pins one file by its digest, which LUNA can check before installing it.
-        if len(assets) != 1:
-            problems.append(f"{which} has {len(assets)} .lunaaddon files attached. A release submitted by its tag must have exactly one.")
-            return result
-        digest = DIGEST_RE.match(assets[0].get("digest") or "")
-        if not digest:
-            problems.append(f"GitHub has no sha256 digest for {assets[0]['name']}. Upload it to the release again.")
-            return result
-        entry = result["entry"]
-        result["entry"] = {"github": entry.pop("github"), "tag": entry.pop("tag"),
-                           "release": {"tag": result["tag"], "asset": assets[0]["name"], "sha256": digest.group(1)},
-                           **entry}
 
     with tempfile.TemporaryDirectory() as folder:
         for index, asset in enumerate(assets):
@@ -567,17 +566,20 @@ def check(text, registry=None, contact=None, contact_required=False, rights_conf
                 if sha256 is None:
                     problems.append(f"{file_name} is larger than {MAX_DOWNLOAD_BYTES // (1024 * 1024)} MB.")
                     continue
-                pinned = result["entry"].get("release")
-                if pinned and sha256 != pinned["sha256"]:
-                    problems.append(f"{file_name} does not match its GitHub digest.")
-                    continue
             except (urllib.error.URLError, OSError) as error:
                 problems.append(f"{file_name} could not be downloaded ({error}).")
+                continue
+            mismatch = asset_digest_problem(asset, sha256)
+            if mismatch:
+                problems.append(mismatch)
                 continue
             add_ons = check_file(path, file_name, problems, findings, ua_owned)
             for add_on in add_ons:
                 scan_text(add_on["name"], f"{file_name}: an Add On's name", findings, ua_owned, names=True)
-            result["files"].append({"name": file_name, "add_ons": add_ons})
+            result["files"].append({"name": file_name, "sha256": sha256, "add_ons": add_ons})
+    # What LUNA checks a download against: every .lunaaddon of the release, as checked.
+    result["entry"]["files"] = sorted(({"name": f["name"], "sha256": f["sha256"]} for f in result["files"]),
+                                      key=lambda f: f["name"].lower())
 
     result["review"] = content_review(findings)
     result["ok"] = not problems
@@ -596,11 +598,7 @@ def markdown(result):
         lines.append("")
         lines += [f"- {p}" for p in result["problems"]]
         lines.append("")
-        release = "the release" if result.get("requested_tag") else "its latest release"
-        lines.append(f"Fix the repository or {release}, then edit this issue (any change) to check it again.")
-    if is_tag(result.get("requested_tag")) and "`" not in result["requested_tag"]:
-        # After the first line, which Universe's submissions.parse_check reads for the version.
-        lines[1:1] = ["", f"Tag `{result['requested_tag']}`"]
+        lines.append("Fix the repository or its latest release, then edit this issue (any change) to check it again.")
     if result.get("review"):
         lines.append("")
         lines.append("⚠️ A maintainer will review it before it is listed, because the content checks found:"
@@ -611,7 +609,8 @@ def markdown(result):
         if not file["add_ons"]:
             continue
         lines.append("")
-        lines.append(f"`{file['name']}`:")
+        name = re.sub(r"[`\r\n]", "'", file["name"])
+        lines.append(f"`{name}` (SHA-256 `{file['sha256']}`):" if file.get("sha256") else f"`{name}`:")
         lines.append("")
         lines.append("| Name | ID | Version | Manufacturer |")
         lines.append("| --- | --- | --- | --- |")
@@ -625,7 +624,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("repo", nargs="?", help="https://github.com/<owner>/<repo>")
     parser.add_argument("--event", help="an issues event (GITHUB_EVENT_PATH) to read the repo from")
-    parser.add_argument("--tag", help="the release to check, instead of the latest (read from the issue with --event)")
     parser.add_argument("--contact", help="the submitter's e-mail, for the entry (read from the issue with --event)")
     parser.add_argument("--registry", help="the add_ons folder, to treat a repo already listed as an update")
     parser.add_argument("--json", help="write the result here")
@@ -633,17 +631,16 @@ def main():
     if bool(args.repo) == bool(args.event):
         parser.error("give a repo URL or --event")
 
-    if args.event and (args.contact or args.tag):
-        parser.error("--contact and --tag are read from the issue with --event")
+    if args.event and args.contact:
+        parser.error("--contact is read from the issue with --event")
     text = repo_from_issue(args.event) if args.event else args.repo
     universe = bool(args.event) and opened_by_universe(args.event)
     contact = None if universe else field_from_issue(args.event, CONTACT_FIELD) if args.event else args.contact
     # A form issue must tick the Rights box. Universe's issues have no box to tick (its
     # Publish flow writes the issue), so they are exempt, as they are from the e-mail.
     rights = universe or not args.event or ticked(field_from_issue(args.event, RIGHTS_FIELD))
-    tag = field_from_issue(args.event, TAG_FIELD) if args.event else args.tag
     result = check(text, args.registry, contact, contact_required=bool(args.event) and not universe,
-                   rights_confirmed=rights, tag=tag)
+                   rights_confirmed=rights)
     result["comment"] = markdown(result)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
