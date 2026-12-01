@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/jhaydon111/luna-add-ons",
     "tag": "0.1.1",
-    "contact": "270793800+jhaydon111@users.noreply.github.com"
+    "contact": "270793800+jhaydon111@users.noreply.github.com",
+    "files": [
+        {
+            "name": "610-console.lunaaddon",
+            "sha256": "913ecd1f8f29a046dc68a2c221161720721e9a8f4039bc671f204ce80087af54"
+        }
+    ]
 }

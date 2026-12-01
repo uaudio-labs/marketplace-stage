@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/fwilson-glitch/my-add-on",
     "tag": "v0.1.0",
-    "contact": "254742851+fwilson-glitch@users.noreply.github.com"
+    "contact": "254742851+fwilson-glitch@users.noreply.github.com",
+    "files": [
+        {
+            "name": "transport-remote.lunaaddon",
+            "sha256": "f5bd034f25b0923d7feaa8818996a4d19941605ce950cb17ad5db96020420ba7"
+        }
+    ]
 }

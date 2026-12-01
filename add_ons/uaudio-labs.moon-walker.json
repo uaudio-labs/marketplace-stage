@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/uaudio-labs/moon-walker",
     "tag": "0.2.1",
-    "contact": "dtissier@uaudio.com"
+    "contact": "dtissier@uaudio.com",
+    "files": [
+        {
+            "name": "moon-walker.lunaaddon",
+            "sha256": "2b8b8500632ad9f369db8fba0b377d938cf85823ecd79208487638f6c3b0ad21"
+        }
+    ]
 }
