@@ -1,6 +1,16 @@
 {
     "add_ons": [
         {
+            "github": "https://github.com/botto-ua/kudos-crew",
+            "tag": "v0.3.0",
+            "files": [
+                {
+                    "name": "Kudos-Crew.lunaaddon",
+                    "sha256": "9f6b8554bc8f8c861b7fa3fd7570e43bfd49b681e90cd84d2a57f03fe79ef4d3"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/fwilson-glitch/my-add-on",
             "tag": "v0.1.0",
             "files": [
