@@ -85,6 +85,16 @@
             ]
         },
         {
+            "github": "https://github.com/shawngrona/luna-walker",
+            "tag": "v0.2.0",
+            "files": [
+                {
+                    "name": "walker.lunaaddon",
+                    "sha256": "5293dfc35d09d409f4094cab9e207d9598361a39ce8f147b2d6e18b1ac2850fc"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/uaudio-labs/markers",
             "tag": "0.1.0",
             "files": [
