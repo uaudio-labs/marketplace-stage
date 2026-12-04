@@ -1,0 +1,19 @@
+# Checks every listed repo's listed and latest releases again, every week, and keeps one
+# issue labelled latest-release-audit up to date with what needs a maintainer. The steps
+# live in uaudio-labs/marketplace-tools; see its README.
+name: Audit latest releases
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    uses: uaudio-labs/marketplace-tools/.github/workflows/audit-latest-releases.yml@SUB-219
+    with:
+      tools-ref: ${{ vars.MARKETPLACE_TOOLS_REF || 'SUB-219' }}
