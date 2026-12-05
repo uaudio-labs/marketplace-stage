@@ -1,57 +1,22 @@
 # Rebuilds manifest.json, which LUNA reads, from add_ons/ whenever main changes, and
-# checks add_ons/ in every pull request (so the check can be required on main).
-# Edit add_ons/, never manifest.json.
+# checks add_ons/ and marketplace.config.json in every pull request (the required
+# check is "manifest / check"). Edit add_ons/, never manifest.json. The steps live in
+# uaudio-labs/marketplace-tools; see its README.
 name: Build manifest
 
 on:
   push:
     branches: [main]
-    paths: ["add_ons/**", "scripts/build_manifest.py", "scripts/check_add_on.py"]
+    paths: ["add_ons/**", "marketplace.config.json", ".github/workflows/**"]
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: build-manifest-${{ github.ref }}
+  contents: read
 
 jobs:
-  check:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -I scripts/build_manifest.py --check add_ons
-      - name: Test the submission checks
-        run: python3 -I -m unittest discover -s tests
-
-  build:
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      # main only takes direct pushes from the org's GitHub App, ua-marketplace-publisher,
-      # so check out (and push) with its token.
-      - name: Get a token for ua-marketplace-publisher
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ secrets.PUBLISHER_APP_ID }}
-          private-key: ${{ secrets.PUBLISHER_APP_KEY }}
-          permission-contents: write
-      - uses: actions/checkout@v4
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-      - run: python3 -I scripts/build_manifest.py add_ons manifest.json
-      - name: Commit manifest.json if it changed
-        run: |
-          if git diff --quiet -- manifest.json; then
-              echo "manifest.json is up to date"
-              exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Build manifest.json from add_ons/" -- manifest.json
-          git push origin HEAD:main
+  manifest:
+    uses: uaudio-labs/marketplace-tools/.github/workflows/build-manifest.yml@SUB-219
+    with:
+      tools-ref: ${{ vars.MARKETPLACE_TOOLS_REF || 'SUB-219' }}
+    secrets: inherit
