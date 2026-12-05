@@ -14,6 +14,6 @@ permissions:
 
 jobs:
   takedown:
-    uses: uaudio-labs/marketplace-tools/.github/workflows/submit-take-down.yml@SUB-219
+    uses: uaudio-labs/marketplace-tools/.github/workflows/submit-take-down.yml@v1.0.0
     with:
-      tools-ref: ${{ vars.MARKETPLACE_TOOLS_REF || 'SUB-219' }}
+      tools-ref: ${{ vars.MARKETPLACE_TOOLS_REF || 'v1.0.0' }}

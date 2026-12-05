@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   submit:
-    uses: uaudio-labs/marketplace-tools/.github/workflows/submit-add-on.yml@SUB-219
+    uses: uaudio-labs/marketplace-tools/.github/workflows/submit-add-on.yml@v1.0.0
     with:
-      tools-ref: ${{ vars.MARKETPLACE_TOOLS_REF || 'SUB-219' }}
+      tools-ref: ${{ vars.MARKETPLACE_TOOLS_REF || 'v1.0.0' }}
     secrets: inherit
