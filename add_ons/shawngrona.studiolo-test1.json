@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/shawngrona/studiolo-test1",
+    "tag": "0.2.0",
+    "files": [
+        {
+            "name": "studiolo-test1.lunaaddon",
+            "sha256": "6e6ed2efa66ad39ea041bfa1c1fc84b9817f710d630fee874ecb74f57a955070"
+        }
+    ]
+}
