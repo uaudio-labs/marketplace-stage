@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/uaudio-labs/studiolo",
-    "tag": "0.1.10",
+    "tag": "0.2.0",
     "contact": "dtissier@uaudio.com",
     "files": [
         {
             "name": "studiolo.lunaaddon",
-            "sha256": "a555f7d524bc2cb22d6979dd19cf50992b18d5b7624535276ad0dcd8ee790082"
+            "sha256": "64bb74e3f9ef55f087ff894fbfdcb981c071429a5d0a0a7450a69b98961a4791"
         }
     ]
 }
