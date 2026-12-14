@@ -11,12 +11,42 @@
             ]
         },
         {
+            "github": "https://github.com/cp666-dev/anywhere",
+            "tag": "v0.5.0",
+            "files": [
+                {
+                    "name": "Anywhere.lunaaddon",
+                    "sha256": "880c775c0a2805e148ee5291369f61a029c17f90ba0bad4985ce0b913852064e"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/cp666-dev/golden-ears",
             "tag": "v0.2.2",
             "files": [
                 {
                     "name": "GoldenEars.lunaaddon",
                     "sha256": "9fd4cc9585795356ccf7cb5d51b23eb9b9685cf5e620c26ab5692f3ce7f4984b"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/cp666-dev/orbit",
+            "tag": "v0.2.2",
+            "files": [
+                {
+                    "name": "Orbit.lunaaddon",
+                    "sha256": "26e3844e98a427140ef639c9f91ba8d68571fbcd368201d19f70bd75cb300f84"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/cp666-dev/pocket-machine",
+            "tag": "v0.3.1",
+            "files": [
+                {
+                    "name": "Pocket.lunaaddon",
+                    "sha256": "6919171260fc766b670ca9aa4760f7a71aee3d0ca9d4adbf55610afb80cc35d9"
                 }
             ]
         },
