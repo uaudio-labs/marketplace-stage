@@ -32,11 +32,11 @@
         },
         {
             "github": "https://github.com/nohumans-com/midi-learn",
-            "tag": "0.4.1",
+            "tag": "0.5.0",
             "files": [
                 {
                     "name": "midi-learn.lunaaddon",
-                    "sha256": "82b027d272458c60cd5e2822a67f23e08472ff3e5874c701a0bdea706bd6cc28"
+                    "sha256": "50fbc0719a75a0c2b5f4ba03ceef694c90454ffe8fad9a459525f4656fd6f3af"
                 }
             ]
         },
@@ -136,11 +136,11 @@
         },
         {
             "github": "https://github.com/uaudio-labs/studiolo",
-            "tag": "0.1.10",
+            "tag": "0.2.0",
             "files": [
                 {
                     "name": "studiolo.lunaaddon",
-                    "sha256": "a555f7d524bc2cb22d6979dd19cf50992b18d5b7624535276ad0dcd8ee790082"
+                    "sha256": "64bb74e3f9ef55f087ff894fbfdcb981c071429a5d0a0a7450a69b98961a4791"
                 }
             ]
         },
