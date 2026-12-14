@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/nohumans-com/midi-learn",
-    "tag": "0.4.1",
+    "tag": "0.5.0",
     "contact": "199537433+nohumans-com@users.noreply.github.com",
     "files": [
         {
             "name": "midi-learn.lunaaddon",
-            "sha256": "82b027d272458c60cd5e2822a67f23e08472ff3e5874c701a0bdea706bd6cc28"
+            "sha256": "50fbc0719a75a0c2b5f4ba03ceef694c90454ffe8fad9a459525f4656fd6f3af"
         }
     ]
 }
