@@ -11,6 +11,16 @@
             ]
         },
         {
+            "github": "https://github.com/cp666-dev/golden-ears",
+            "tag": "v0.2.1",
+            "files": [
+                {
+                    "name": "GoldenEars.lunaaddon",
+                    "sha256": "9f77785e4dab705f1497d9195ef1255c2c144027d9581f239822dce5dd865a16"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/fwilson-glitch/my-add-on",
             "tag": "v0.1.0",
             "files": [
