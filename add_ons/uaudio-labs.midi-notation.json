@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/uaudio-labs/midi-notation",
-    "tag": "0.1.3",
+    "tag": "0.2.0",
     "files": [
         {
             "name": "midi-notation.lunaaddon",
-            "sha256": "f0611982470e23d79edf6d330705b5b99a5d0d33bf557312f9493e90b3e3fec1"
+            "sha256": "b791a208f514b7797d567d78e60a3f1aa67699ef40d8cc3d039529d8b91efd16"
         }
     ]
 }
