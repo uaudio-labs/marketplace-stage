@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/cp666-dev/pocket-machine",
+    "tag": "v0.3.1",
+    "files": [
+        {
+            "name": "Pocket.lunaaddon",
+            "sha256": "6919171260fc766b670ca9aa4760f7a71aee3d0ca9d4adbf55610afb80cc35d9"
+        }
+    ]
+}
