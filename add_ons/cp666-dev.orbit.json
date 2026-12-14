@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/cp666-dev/orbit",
+    "tag": "v0.2.2",
+    "files": [
+        {
+            "name": "Orbit.lunaaddon",
+            "sha256": "26e3844e98a427140ef639c9f91ba8d68571fbcd368201d19f70bd75cb300f84"
+        }
+    ]
+}
