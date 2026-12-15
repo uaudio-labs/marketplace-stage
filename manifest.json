@@ -62,11 +62,11 @@
         },
         {
             "github": "https://github.com/cp666-dev/vocal-doctor",
-            "tag": "v0.2.0",
+            "tag": "v0.2.1",
             "files": [
                 {
                     "name": "vocal-doctor.lunaaddon",
-                    "sha256": "6d889bcbba49c2277928df89009427326cb3aecac232aab5784094cb25fcca6d"
+                    "sha256": "da75e8a413ae1ee35d7bb0affc9de9c3bddec0165aeee7ec3d57ef1d3c82a12a"
                 }
             ]
         },
