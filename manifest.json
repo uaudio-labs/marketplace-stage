@@ -12,11 +12,11 @@
         },
         {
             "github": "https://github.com/cp666-dev/anywhere",
-            "tag": "v0.5.0",
+            "tag": "v0.5.1",
             "files": [
                 {
                     "name": "Anywhere.lunaaddon",
-                    "sha256": "880c775c0a2805e148ee5291369f61a029c17f90ba0bad4985ce0b913852064e"
+                    "sha256": "0953bfc814ed5786f3724d4fb5c1e7b8490fbc7f39610f8c3bc255f57b3a56a0"
                 }
             ]
         },
