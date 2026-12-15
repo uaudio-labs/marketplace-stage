@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/cp666-dev/origin",
-    "tag": "v0.11.0",
+    "tag": "v0.11.1",
     "files": [
         {
             "name": "Origin.lunaaddon",
-            "sha256": "ee683946aa1a14afcda1d927a7f8ada7f2690923703ccb726d1ff7d66020bc8e"
+            "sha256": "5481ccdb4d2d926bcdb03a120870d7d1a13db7f20f96e88f8d3d8dbc8fe1b71b"
         }
     ]
 }
