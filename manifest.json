@@ -42,11 +42,11 @@
         },
         {
             "github": "https://github.com/cp666-dev/origin",
-            "tag": "v0.11.1",
+            "tag": "v0.11.2",
             "files": [
                 {
                     "name": "Origin.lunaaddon",
-                    "sha256": "5481ccdb4d2d926bcdb03a120870d7d1a13db7f20f96e88f8d3d8dbc8fe1b71b"
+                    "sha256": "3f232af27ac9f3462db24a4b926d9e6cd2a2c8076ba113801a330d7d067c4223"
                 }
             ]
         },
