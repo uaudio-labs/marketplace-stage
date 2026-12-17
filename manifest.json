@@ -22,11 +22,11 @@
         },
         {
             "github": "https://github.com/cp666-dev/crate",
-            "tag": "v0.2.0",
+            "tag": "v0.3.0",
             "files": [
                 {
                     "name": "Crate.lunaaddon",
-                    "sha256": "8aa733327c61568e96db0b48d2588fefe92d7059046bd63d361852b171bda75c"
+                    "sha256": "a121fc54dc6cabaa80d865b1a448a611a1ca0c6d2aa3bde876caeebc5f1d1777"
                 }
             ]
         },
