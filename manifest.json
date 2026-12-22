@@ -71,6 +71,16 @@
             ]
         },
         {
+            "github": "https://github.com/cp666-dev/Saturation",
+            "tag": "v0.3.0",
+            "files": [
+                {
+                    "name": "saturation.lunaaddon",
+                    "sha256": "8508cda0a704f690116fd4eec48a099d5f2f36d361ce9992d66206c43379ecc7"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/cp666-dev/vocal-doctor",
             "tag": "v0.2.1",
             "files": [
