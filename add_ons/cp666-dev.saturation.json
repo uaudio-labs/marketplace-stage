@@ -1,0 +1,11 @@
+{
+    "github": "https://github.com/cp666-dev/Saturation",
+    "tag": "v0.3.0",
+    "contact": "cpanayi@uaudio.com",
+    "files": [
+        {
+            "name": "saturation.lunaaddon",
+            "sha256": "8508cda0a704f690116fd4eec48a099d5f2f36d361ce9992d66206c43379ecc7"
+        }
+    ]
+}
